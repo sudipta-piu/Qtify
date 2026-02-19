@@ -1,0 +1,42 @@
+.wrapper {
+  display: flex;
+  align-items: stretch;
+  height: 48px;
+}
+
+.search {
+  height: 100%;
+  width: 502px;
+  border-radius: 8px 0 0 8px;
+  border: 1px solid #121212;
+  padding: 0 12px;
+  outline: none;
+  cursor: text;
+  font-family: "Poppins", sans-serif;
+}
+
+.searchButton {
+  border-radius: 0 8px 8px 0;
+  padding: 0 20px;
+  border: 1px solid #121212;
+  border-left: none;
+  cursor: pointer;
+  background: white;
+}
+
+.listElement {
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.albumTitle {
+  font-size: 16px;
+  color: white;
+}
+
+.albumArtists {
+  font-size: 12px;
+  color: #b3b3b3;
+}
