@@ -4,17 +4,11 @@ import styles from "./Section.module.css";
 import Card from "../Card/Card";
 import Carousel from "../Carousel/Carousel";
 
-function Section({
-  title,
-  api,
-  hideCollapse = false,
-  type = "album",
-  dataOverride = null,
-}) {
+function Section({ title, api, hideCollapse = false, type = "album", dataOverride = null }) {
   const [data, setData] = useState([]);
   const [collapse, setCollapse] = useState(false);
 
-  // Fetch data only if api is provided
+  // Fetch data
   useEffect(() => {
     if (api) {
       axios
@@ -24,7 +18,6 @@ function Section({
     }
   }, [api]);
 
-  // If dataOverride is passed (Songs section), use that
   const displayData = dataOverride || data;
 
   return (
@@ -34,19 +27,20 @@ function Section({
         <div className={styles.header}>
           <h2>{title}</h2>
 
-          {!hideCollapse && (
+          {!hideCollapse && displayData.length > 0 && (
             <button
               className={styles.collapseBtn}
               onClick={() => setCollapse(!collapse)}
             >
-              {collapse ? "Show All" : "Collapse"}
+              {collapse ? "Collapse" : "Show All"} {/* Fixed toggle text */}
             </button>
           )}
         </div>
       )}
 
-      {/* Songs Section → Always Carousel */}
+      {/* Display Section */}
       {hideCollapse ? (
+        /* Songs Section → Always Carousel */
         <Carousel>
           {displayData.map((item) => (
             <Card

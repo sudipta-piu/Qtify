@@ -5,6 +5,8 @@ import "swiper/css";
 import "swiper/css/navigation";
 
 function Carousel({ children }) {
+  const slides = React.Children.toArray(children); // Safely convert children to array
+
   return (
     <Swiper
       modules={[Navigation]}
@@ -16,7 +18,7 @@ function Carousel({ children }) {
         1024: { slidesPerView: 5 },
       }}
     >
-      {children.map((child, index) => (
+      {slides.map((child, index) => (
         <SwiperSlide key={index}>{child}</SwiperSlide>
       ))}
     </Swiper>
